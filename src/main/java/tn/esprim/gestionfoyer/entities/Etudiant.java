@@ -26,45 +26,5 @@ public class Etudiant implements Serializable {
     @ManyToMany(mappedBy = "etudiants",cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     private List<Reservation> reservations ;
 
-    public String getNomEt() {
-        return nomEt;
-    }
 
-    public void setNomEt(String nomEt) {
-        this.nomEt = nomEt;
-    }
-
-    public String getPrenomEt() {
-        return prenomEt;
-    }
-
-    public void setPrenomEt(String prenomEt) {
-        this.prenomEt = prenomEt;
-    }
-
-
-
-    public long getCin() {
-        return cin;
-    }
-
-    public void setCin(Long cin) {
-        this.cin = cin;
-    }
-
-    public String getEcole() {
-        return ecole;
-    }
-
-    public void setEcole(String ecole) {
-        this.ecole = ecole;
-    }
-
-    public Date getDateNaissance() {
-        return dateNaissance;
-    }
-
-    public void setDateNaissance(Date dateNaissance) {
-        this.dateNaissance = dateNaissance;
-    }
 }

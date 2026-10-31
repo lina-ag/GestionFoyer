@@ -17,21 +17,6 @@ public class Reservation implements Serializable {
     private Date anneeUniversitaire;
     @ManyToMany(cascade = CascadeType.ALL)
     private Set<Etudiant> etudiants;
-    public Date getAnneeUniversitaire() {
-        return anneeUniversitaire;
-    }
-
-    public void setAnneeUniversitaire(Date anneeUniversitaire) {
-        this.anneeUniversitaire = anneeUniversitaire;
-    }
-
-    public boolean isEstValide() {
-        return estValide;
-    }
-
-    public void setEstValide(boolean estValide) {
-        this.estValide = estValide;
-    }
 
     private boolean estValide;
 }
