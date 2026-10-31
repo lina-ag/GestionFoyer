@@ -22,19 +22,5 @@ public class Universite implements Serializable {
     @OneToOne
     @JoinColumn(name = "foyer_id")
     private Foyer foyer;
-    public String getNomUniversite() {
-        return nomUniversite;
-    }
 
-    public void setNomUniversite(String nomUniversite) {
-        this.nomUniversite = nomUniversite;
-    }
-
-    public String getAdresse() {
-        return adresse;
-    }
-
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
-    }
 }

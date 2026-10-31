@@ -19,27 +19,5 @@ public class Foyer implements Serializable {
     @OneToMany (cascade = CascadeType.ALL,mappedBy = "foyer")
     private List<Bloc> blocs ;
 
-    public String getNomFoyer() {
-        return nomFoyer;
-    }
 
-    public void setNomFoyer(String nomFoyer) {
-        this.nomFoyer = nomFoyer;
-    }
-
-    public long getCapaciteFoyer() {
-        return capaciteFoyer;
-    }
-
-    public void setCapaciteFoyer(Long capaciteFoyer) {
-        this.capaciteFoyer = capaciteFoyer;
-    }
-
-    public Universite getUniversite() {
-        return universite;
-    }
-
-    public void setUniversite(Universite universite) {
-        this.universite = universite;
-    }
 }
