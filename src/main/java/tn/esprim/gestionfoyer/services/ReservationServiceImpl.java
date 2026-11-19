@@ -27,7 +27,7 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     public Reservation retrieveReservation(Long reservationId) {
-        return reservationRepository.findById(reservationId).orElse(null);
+        return reservationRepository.findById(String.valueOf(reservationId)).orElse(null);
     }
 
     @Override
@@ -37,7 +37,7 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     public void removeReservation(Long reservationId) {
-        reservationRepository.deleteById(reservationId);
+        reservationRepository.deleteById(String.valueOf(reservationId));
     }
 
     @Override
@@ -48,7 +48,7 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     @Transactional
     public Reservation affecterReservationAChambre(Long idReservation, Long idChambre) {
-        Reservation reservation = reservationRepository.findById(idReservation)
+        Reservation reservation = reservationRepository.findById(String.valueOf(idReservation))
                 .orElseThrow(() -> new EntityNotFoundException("Réservation introuvable : " + idReservation));
         Chambre chambre = chambreRepository.findById(idChambre)
                 .orElseThrow(() -> new EntityNotFoundException("Chambre introuvable : " + idChambre));

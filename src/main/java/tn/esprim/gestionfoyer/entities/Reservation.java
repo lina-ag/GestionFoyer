@@ -28,5 +28,7 @@ public class Reservation implements Serializable {
     private boolean estValide;
 
     public Object getIdReservation() {
+        return null;
     }
+
 }
