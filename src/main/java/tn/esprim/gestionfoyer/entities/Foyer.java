@@ -1,8 +1,6 @@
 package tn.esprim.gestionfoyer.entities;
 import jakarta.persistence.*;
 import lombok.Data;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
 import java.io.Serializable;
 import java.util.List;
 
@@ -20,4 +18,6 @@ public class Foyer implements Serializable {
     private List<Bloc> blocs ;
 
 
+    public Foyer orElseThrow(Object o) {
+    }
 }
