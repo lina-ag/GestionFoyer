@@ -80,5 +80,22 @@ public class FoyerServiceImpl implements IFoyerService {
         return foyer;
     }
 
+    @Override
+    @Transactional
+    public Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, Long idUniversite) {
+        Universite universite = universiteRepository.findById(idUniversite).orElseThrow( ()-> new IllegalStateException("Universite introuvable avec l'Id :"+ idUniversite));
+        if (universite.getFoyer() != null) {
+            throw new IllegalStateException(
+                    "L'université " + idUniversite + " a déjà un foyer");
+        }
+        if (foyer.getBlocs() != null) {
+            foyer.getBlocs().forEach(bloc -> bloc.setFoyer(foyer));
+        }
+        Foyer savedFoyer = foyerRepository.save(foyer);
+        universite.setFoyer(savedFoyer);
+
+        return savedFoyer;
+    }
+
 
 }

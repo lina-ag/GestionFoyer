@@ -1,7 +1,11 @@
 package tn.esprim.gestionfoyer.controllers;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprim.gestionfoyer.dto.EtudiantRequestDto;
+import tn.esprim.gestionfoyer.dto.EtudiantResponseDto;
 import tn.esprim.gestionfoyer.entities.Etudiant;
 import tn.esprim.gestionfoyer.services.IEtudiantService;
 
@@ -20,12 +24,13 @@ public class EtudiantRestController {
     }
 
     @GetMapping("/retrieve-etudiant/{etudiant-id}")
-    public Etudiant retrieveEtudiant(@PathVariable("etudiant-id") Long eId) {
+    public EtudiantResponseDto retrieveEtudiant(@PathVariable("etudiant-id") Long eId) {
         return etudiantService.retrieveEtudiant(eId);
     }
 
     @PostMapping("/add-etudiant")
-    public Etudiant addEtudiant(@RequestBody Etudiant e) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public EtudiantResponseDto addEtudiant(@Valid @RequestBody EtudiantRequestDto e) {
         return etudiantService.addEtudiant(e);
     }
 
@@ -38,7 +43,8 @@ public class EtudiantRestController {
     public Etudiant modifyEtudiant(@RequestBody Etudiant e) {
         return etudiantService.modifyEtudiant(e);
     }
-    @PutMapping("/affecter-reservation/{etudiant-id}/{reservation-id}")
+
+    @PostMapping("/affecter-reservation/{etudiant-id}/{reservation-id}")
     public Etudiant affecterEtudiantAReservation(@PathVariable("etudiant-id") Long idEtudiant,
                                                  @PathVariable("reservation-id") Long idReservation) {
         return etudiantService.affecterEtudiantAReservation(idEtudiant, idReservation);

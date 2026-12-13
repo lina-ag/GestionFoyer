@@ -39,7 +39,7 @@ public class FoyerRestController {
         return foyerService.modifyFoyer(f);
     }
 
-    @PutMapping("/affecter-foyer/{foyer-id}/{universite-id}")
+    @PostMapping("/affecter-foyer/{foyer-id}/{universite-id}")
     public Foyer affecterFoyerAUniversite(@PathVariable("foyer-id") Long idFoyer,
                                           @PathVariable("universite-id") Long idUniversite) {
         return foyerService.affecterFoyerAUniversite(idFoyer, idUniversite);
@@ -49,5 +49,11 @@ public class FoyerRestController {
     public Foyer desaffecterFoyerDeUniversite(@PathVariable("foyer-id") Long idFoyer,
                                               @PathVariable("universite-id") Long idUniversite) {
         return foyerService.desaffecterFoyerDeUniversite(idFoyer, idUniversite);
+    }
+
+    @PostMapping("/add-foyer-universite/{idUniversite}")
+    public Foyer ajouterFoyerEtAffecterAUniversite(@RequestBody Foyer foyer,
+                                                   @PathVariable("idUniversite") Long idUniversite ){
+        return foyerService.ajouterFoyerEtAffecterAUniversite(foyer,idUniversite);
     }
 }

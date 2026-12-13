@@ -1,9 +1,9 @@
 package tn.esprim.gestionfoyer.services;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import tn.esprim.gestionfoyer.entities.Foyer;
 import tn.esprim.gestionfoyer.entities.Universite;
 import tn.esprim.gestionfoyer.repositories.FoyerRepository;
@@ -15,8 +15,8 @@ import java.util.List;
 @AllArgsConstructor
 public class UniversiteServiceImpl implements IUniversiteService {
 
-    private UniversiteRepository universiteRepository;
-    private FoyerRepository foyerRepository;
+    private final UniversiteRepository universiteRepository;
+    private final FoyerRepository foyerRepository;
 
     @Override
     public List<Universite> retrieveAllUniversites() {
@@ -61,12 +61,10 @@ public class UniversiteServiceImpl implements IUniversiteService {
             throw new IllegalStateException(
                     "L'université " + nomUniversite + " a déjà un foyer");
         }
-
         universite.setFoyer(foyer);
         foyer.setUniversite(universite);
         return universite;
     }
-
     @Transactional
     @Override
     public Universite desaffecterFoyerUniversite(Long idUniversite) {
@@ -74,12 +72,12 @@ public class UniversiteServiceImpl implements IUniversiteService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Université introuvable avec l'id : " + idUniversite));
 
-        Foyer foyer = universite.getFoyer();
-        if (foyer == null) {
+        if (universite.getFoyer() == null) {
             throw new IllegalStateException(
-                    "L'université " + idUniversite + " n'a pas de foyer affecté");
+                    "Aucun foyer n'est actuellement associé à l'université : " + idUniversite);
         }
 
+        Foyer foyer = universite.getFoyer();
         foyer.setUniversite(null);
         universite.setFoyer(null);
         return universite;

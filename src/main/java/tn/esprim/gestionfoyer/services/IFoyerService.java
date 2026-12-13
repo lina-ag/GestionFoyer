@@ -12,4 +12,5 @@ public interface IFoyerService {
     Foyer modifyFoyer(Foyer f);
     Foyer affecterFoyerAUniversite(Long idFoyer, Long idUniversite);
     Foyer desaffecterFoyerDeUniversite(Long idFoyer, Long idUniversite);
+    Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, Long idUniversite);
 }

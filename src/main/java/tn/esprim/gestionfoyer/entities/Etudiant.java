@@ -1,11 +1,9 @@
 package tn.esprim.gestionfoyer.entities;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.ManyToMany;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -13,6 +11,10 @@ import java.util.List;
 
 @Data
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class Etudiant implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,10 +23,13 @@ public class Etudiant implements Serializable {
     private String prenomEt;
     private Long cin;
     private String ecole;
-    @JsonFormat(pattern="yyyy-MM-dd")
+
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private Date dateNaissance;
-    @ManyToMany(mappedBy = "etudiants",cascade = CascadeType.ALL,fetch = FetchType.EAGER)
-    private List<Reservation> reservations ;
 
-
+    @ManyToMany(mappedBy = "etudiants")
+    @JsonIgnore
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Reservation> reservations;
 }

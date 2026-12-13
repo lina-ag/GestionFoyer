@@ -1,23 +1,25 @@
 package tn.esprim.gestionfoyer.services;
 
+
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import tn.esprim.gestionfoyer.entities.Bloc;
 import tn.esprim.gestionfoyer.entities.Chambre;
 import tn.esprim.gestionfoyer.repositories.BlocRepository;
 import tn.esprim.gestionfoyer.repositories.ChambreRepository;
+import tn.esprim.gestionfoyer.entities.Bloc;
 
 import java.util.List;
 
 @Service
-public class ChambreServiceImpl implements IChambreService{
+public class ChambreServiceImpl implements IChambreService {
     @Autowired
     private ChambreRepository chambreRepository;
+    private BlocRepository blocRepository;
 
     @Override
-    public Chambre save(Chambre chambre) {
+    public Chambre save(Chambre chambre){
         return chambreRepository.save(chambre);
     }
 
@@ -39,14 +41,13 @@ public class ChambreServiceImpl implements IChambreService{
     @Override
     public void removeChambre(Long chambreId) {
         chambreRepository.deleteById(chambreId);
+
     }
 
     @Override
     public Chambre modifyChambre(Chambre chambre) {
         return chambreRepository.save(chambre);
     }
-    @Autowired
-    private BlocRepository blocRepository;
 
     @Override
     @Transactional
@@ -76,4 +77,11 @@ public class ChambreServiceImpl implements IChambreService{
         chambre.setBloc(null);
         return chambre;
     }
+
+    @Override
+    public List<Chambre> getChambresParNomUniversite(String nomUniversite) {
+        return List.of();
+    }
+
+
 }
