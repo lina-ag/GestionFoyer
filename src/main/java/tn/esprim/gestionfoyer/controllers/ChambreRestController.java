@@ -13,6 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @RequestMapping("/chambre")
 @Controller
+@RequestMapping("/chambre")
 public class ChambreRestController {
     @Autowired
     private IChambreService chambreService;
